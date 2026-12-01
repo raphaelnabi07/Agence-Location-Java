@@ -20,7 +20,7 @@ public class Client {
         numeroPermis = "N/A";
         telephone = "N/A";
         anneeNaissance = 2000;
-        System.out.println("Le constructeur par défaaut de Client est appelé");
+        System.out.println("Le constructeur par défaut de Client est appelé");
         compteurClients = +compteurClients + 1;
 
     }
@@ -31,7 +31,7 @@ public class Client {
         this.numeroPermis = numeroPermis;
         this.telephone = telephone;
         this.anneeNaissance = anneeNaissance;
-        System.out.println("Le constructeur d'inititialisation de Client est appelé");
+        System.out.println("Le constructeur d'initialisation de Client est appelé");
         compteurClients = +compteurClients + 1;
     }
 

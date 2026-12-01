@@ -56,7 +56,7 @@ public class Vehicule {
                 + " | Modèle : " + modele
                 + " | Disponible : " + (disponible ? "Oui" : "Non")
                 + " | Kilométrage : " + kilometrage + " km"
-                + " | Tarif : " + tarifJournalier + " €/jour");
+                + " | Tarif : " + tarifJournalier + DEVISE + "€/jour");
     }
 
     public static int getCompteurVehicules() {
