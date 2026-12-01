@@ -5,12 +5,12 @@ import java.util.Objects;
 
 public class Client {
 
-    private String nom;
-    private String prenom;
-    private String numeroPermis;
-    private String telephone;
-    private int anneeNaissance;
-    private static int compteurClients;
+    protected String nom;
+    protected String prenom;
+    protected String numeroPermis;
+    protected String telephone;
+    protected int anneeNaissance;
+    protected static int compteurClients;
 
 
     public Client() {
@@ -61,6 +61,11 @@ public class Client {
         System.out.println("Numéro de permis : " + numeroPermis);
         System.out.println("Téléphone        : " + telephone);
         System.out.println("Année naissance  : " + anneeNaissance);
+    }
+
+
+    public double calculerRemise(){
+        return 0.0 ;
     }
 
     //Methode static

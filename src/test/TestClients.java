@@ -6,15 +6,9 @@ public class TestClients {
 
     public static void main(String[] args) {
 
-        Particulier p =
-                new Particulier(
-                 "exemple particulier infos"
-                );
+        Particulier p = new Particulier("exemple particulier infos");
 
-        Entreprise e =
-                new Entreprise(
-                    "exemple entreprise infos"
-                );
+        Entreprise e = new Entreprise("exemple entreprise infos");
 
         System.out.println(p);
         System.out.println(e);
