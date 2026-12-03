@@ -2,10 +2,10 @@ package vehicules;
 
 public class Vehicule {
 
-    private String immatriculation, marque, modele;
-    private int kilometrage;
-    private double tarifJournalier;
-    private boolean disponible;
+    protected String immatriculation, marque, modele;
+    protected int kilometrage;
+    protected double tarifJournalier;
+    protected boolean disponible;
     private static int compteurVehicules;
     public static final String DEVISE = "EUR";
 
@@ -120,7 +120,6 @@ public class Vehicule {
 
     /// ///Redéfinitions
 
-// Redéfinitions
     @Override
     public String toString() {
         return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",

@@ -42,8 +42,9 @@ public class Entreprise extends Client {
     public void setRaisonSociale (String raisonSociale){
         this.raisonSociale = raisonSociale ;
     }
-    // Méthode calculerRemise modifié poir entreprise
 
+    @Override
+    // Méthode calculerRemise modifié pour entreprise
     public double calculerRemise(){
         return  0.10 ;
     }

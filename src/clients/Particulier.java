@@ -9,8 +9,6 @@ public class Particulier extends Client {
         super();
         estAssurePlusUnAn = false ;
         System.out.println("Constructeur par défaut Particulier appelé");
-
-
     }
 
     public  Particulier (String nom,String prenom,String numeroPermis,String telephon,int anneeNaissance,boolean estAssurePlusUnAn){
@@ -18,8 +16,6 @@ public class Particulier extends Client {
         super(nom,prenom,numeroPermis,telephon,anneeNaissance);
         this.estAssurePlusUnAn = estAssurePlusUnAn ;
         System.out.println("Constructeur d'initialisation Particulier appelé");
-
-
     }
 
     public Particulier (Particulier o){
@@ -30,22 +26,23 @@ public class Particulier extends Client {
 
 
     // Getter
-
-    public boolean getEstAssurePlusUnAN(){
+    public boolean getEstAssurePlusUnAn(){
         return estAssurePlusUnAn ;
     }
 
     // Setter
-
     public void setEstAssurePlusUnAn (boolean estAssurePlusUnAn){
         this.estAssurePlusUnAn = estAssurePlusUnAn ;
     }
 
-
+    @Override
     // calculerRemise() modifié
-
     public double calculerRemise() {
-        return 0.05 ;
+        if (estAssurePlusUnAn) {
+            return 0.05;
+        } else {
+            return 0.0;
+        }
     }
 
     @Override
@@ -61,10 +58,4 @@ public class Particulier extends Client {
         System.out.println("Particulier assuré plus d'un an : " + estAssurePlusUnAn ) ;
 
     }
-
-
-
-
-
-
 }

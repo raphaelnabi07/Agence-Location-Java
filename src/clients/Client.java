@@ -10,7 +10,7 @@ public class Client {
     protected String numeroPermis;
     protected String telephone;
     protected int anneeNaissance;
-    protected static int compteurClients;
+    private static int compteurClients;
 
 
     public Client() {
@@ -65,6 +65,7 @@ public class Client {
 
 
     public double calculerRemise(){
+
         return 0.0 ;
     }
 
