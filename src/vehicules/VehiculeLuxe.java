@@ -17,7 +17,7 @@ public class VehiculeLuxe extends Voiture {
         super(immat, marque, modele, tarif, places, carburant, auto);
         this.chauffeurInclus = chauffeur;
         if (options != null) {
-            this.options = options;
+            this.options = Arrays.copyOf(options, options.length);
         } else {
             this.options = new String[0];
         }
@@ -44,12 +44,12 @@ public class VehiculeLuxe extends Voiture {
     }
 
     public String[] getOptions() {
-        return options;
+        return Arrays.copyOf(this.options, this.options.length);
     }
 
     public void setOptions(String[] options) {
         if (options != null) {
-            this.options = options;
+            this.options = Arrays.copyOf(options, options.length);
         } else {
             this.options = new String[0];
         }
@@ -57,14 +57,9 @@ public class VehiculeLuxe extends Voiture {
 
     @Override
     public String toString() {
-        String Chauffeur;
-        if (chauffeurInclus) {
-            Chauffeur = "Oui";
-        } else {
-            Chauffeur = "Non";
-        }
+        String chauffeur = chauffeurInclus ? "Oui" : "Non";
         return super.toString() + String.format(" | Luxe (Chauffeur : %s, Options : %s)",
-                Chauffeur, Arrays.toString(options));
+                chauffeur, Arrays.toString(options));
     }
 
     @Override
