@@ -208,4 +208,11 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.etat = EtatVehicule.DISPONIBLE;
         journaliser("Réservation libérée");
     }
+
+
 }
+
+
+
+
+
