@@ -32,4 +32,14 @@ public class Moto extends Vehicule {
     public String toString() {
         return super.toString() + String.format(" | Moto (%d cm3)", cylindree);
     }
+
+    @Override
+    public String getCategorie() {
+        return "Moto";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return tarifJournalier * nbJours;
+    }
 }

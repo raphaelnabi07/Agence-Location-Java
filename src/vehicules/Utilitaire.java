@@ -40,4 +40,14 @@ public class Utilitaire extends Vehicule {
         return super.toString() + String.format(" | Utilitaire (%.1f m3, max %.0f kg)",
                 volumeChargement, capaciteCharge);
     }
+
+    @Override
+    public String getCategorie() {
+        return "Utilitaire";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return (tarifJournalier * nbJours) + 20.0;
+    }
 }
