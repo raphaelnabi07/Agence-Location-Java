@@ -19,7 +19,6 @@ public class TestVehicules {
         String modele = sc.nextLine();
 
         Vehicule v2 = new Vehicule("AB-123-CD", marque, modele, 35.0);
-        v2.setDisponible(true);
         v2.afficherInfos();
 
         v2.rouler(250);
