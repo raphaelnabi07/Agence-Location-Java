@@ -14,7 +14,7 @@ public abstract class Vehicule implements Assurable, Reservable {
     private static int compteurVehicules;
     public static final String DEVISE = "EUR";
     protected boolean assure;
-    protected double montantFranchise;
+    private double franchise;
     protected Client clientReserve;
     protected int dureeReservation;
 
@@ -45,12 +45,17 @@ public abstract class Vehicule implements Assurable, Reservable {
     }
 
     protected Vehicule(Vehicule v) {
+        if (v == null) {
+            throw new IllegalArgumentException("Le véhicule à copier ne peut pas être null");
+        }
         this.immatriculation = v.immatriculation;
         this.marque = v.marque;
         this.modele = v.modele;
         this.kilometrage = v.kilometrage;
         this.tarifJournalier = v.tarifJournalier;
         this.etat = v.etat;
+        this.assure = v.assure;
+        this.franchise = v.franchise;
         System.out.println("Constructeur de copie de véhicule appelé");
         compteurVehicules++;
     }
@@ -62,12 +67,7 @@ public abstract class Vehicule implements Assurable, Reservable {
     }
 
     public void afficherInfos() {
-        System.out.println("Immatriculation : " + immatriculation
-                + " | Marque : " + marque
-                + " | Modèle : " + modele
-                + " | Etat : " + etat
-                + " | Kilométrage : " + kilometrage + " km"
-                + " | Tarif : " + tarifJournalier + DEVISE + "€/jour");
+        System.out.println(this);
     }
 
     public static int getCompteurVehicules() {
@@ -109,6 +109,10 @@ public abstract class Vehicule implements Assurable, Reservable {
         return etat == EtatVehicule.DISPONIBLE;
     }
 
+    public EtatVehicule getEtat() {
+        return etat;
+    }
+
     public void setEtat(EtatVehicule etat) {
         this.etat = etat;
     }
@@ -137,6 +141,10 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.tarifJournalier = tarif;
     }
 
+    public double getFranchise() {
+        return franchise;
+    }
+
 
     /// ///Redéfinitions
 
@@ -159,14 +167,9 @@ public abstract class Vehicule implements Assurable, Reservable {
         return immatriculation != null ? immatriculation.hashCode() : 0;
     }
 
-    // --- Implémentation Assurable ---
     @Override
     public double calculerPrimeAssurance() {
-        if (assure) {
-            return (tarifJournalier * TAUX_BASE_ASSURANCE) + (montantFranchise * 0.01);
-        } else {
-            return 0.0;
-        }
+        return TAUX_BASE_ASSURANCE * tarifJournalier;
     }
 
     @Override
@@ -176,19 +179,14 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     @Override
     public void souscrireAssurance(double montantFranchise) {
+        this.franchise = montantFranchise;
         this.assure = true;
-        this.montantFranchise = montantFranchise;
-        journaliser("Assurance souscrite (franchise : " + montantFranchise + " EUR)");
+        journaliser("Assurance souscrite (franchise : " + montantFranchise + " " + DEVISE + ")");
     }
 
-    // --- Implémentation Reservable ---
     @Override
     public boolean estDisponiblePourReservation() {
-        if (this.etat == EtatVehicule.DISPONIBLE && this.clientReserve == null) {
-            return true;
-        } else {
-            return false;
-        }
+        return etat == EtatVehicule.DISPONIBLE;
     }
 
     @Override

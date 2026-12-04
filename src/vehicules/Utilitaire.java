@@ -1,8 +1,11 @@
 package vehicules;
 
-public class Utilitaire extends Vehicule {
+import interfaces.Maintenable;
+
+public class Utilitaire extends Vehicule implements Maintenable {
     private double volumeChargement;
     private double capaciteCharge;
+    private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
     public Utilitaire() {
         super();
@@ -22,6 +25,7 @@ public class Utilitaire extends Vehicule {
         super(u);
         this.volumeChargement = u.volumeChargement;
         this.capaciteCharge = u.capaciteCharge;
+        this.kmProchainEntretien = u.kmProchainEntretien;
         System.out.println("Constructeur de copie d'Utilitaire appelé");
     }
 
@@ -49,5 +53,27 @@ public class Utilitaire extends Vehicule {
     @Override
     public double calculerTarifLocation(int nbJours) {
         return (tarifJournalier * nbJours) + 20.0;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien() {
+        return kilometrage >= kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        setEtat(EtatVehicule.EN_MAINTENANCE);
+        journaliser("entretien effectué à " + kilometrage + " km");
+        kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        setEtat(EtatVehicule.DISPONIBLE);
+    }
+
+    public int getKmProchainEntretien() {
+        return kmProchainEntretien;
     }
 }

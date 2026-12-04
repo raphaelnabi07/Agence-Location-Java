@@ -1,9 +1,12 @@
 package vehicules;
 
-public class Voiture extends Vehicule {
+import interfaces.Maintenable;
+
+public class Voiture extends Vehicule implements Maintenable {
     private int nombrePlaces;
     private String typeCarburant;
     private boolean boiteAutomatique;
+    private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
     public Voiture() {
         super();
@@ -26,6 +29,7 @@ public class Voiture extends Vehicule {
         this.nombrePlaces = v.nombrePlaces;
         this.typeCarburant = v.typeCarburant;
         this.boiteAutomatique = v.boiteAutomatique;
+        this.kmProchainEntretien = v.kmProchainEntretien;
         System.out.println("Constructeur de copie de Voiture appelé");
     }
 
@@ -56,5 +60,27 @@ public class Voiture extends Vehicule {
             total = total * 0.90;
         }
         return total;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien() {
+        return kilometrage >= kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        setEtat(EtatVehicule.EN_MAINTENANCE);
+        journaliser("entretien effectué à " + kilometrage + " km");
+        kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        setEtat(EtatVehicule.DISPONIBLE);
+    }
+
+    public int getKmProchainEntretien() {
+        return kmProchainEntretien;
     }
 }

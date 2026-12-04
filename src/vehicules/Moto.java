@@ -1,7 +1,10 @@
 package vehicules;
 
-public class Moto extends Vehicule {
+import interfaces.Maintenable;
+
+public class Moto extends Vehicule implements Maintenable {
     private int cylindree;
+    private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
     public Moto() {
         super();
@@ -18,6 +21,7 @@ public class Moto extends Vehicule {
     public Moto(Moto m) {
         super(m);
         this.cylindree = m.cylindree;
+        this.kmProchainEntretien = m.kmProchainEntretien;
         System.out.println("Constructeur de copie de Moto appelé");
     }
 
@@ -41,5 +45,27 @@ public class Moto extends Vehicule {
     @Override
     public double calculerTarifLocation(int nbJours) {
         return tarifJournalier * nbJours;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien() {
+        return kilometrage >= kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        setEtat(EtatVehicule.EN_MAINTENANCE);
+        journaliser("entretien effectué à " + kilometrage + " km");
+        kmProchainEntretien = kilometrage + KM_ENTRE_ENTRETIENS;
+        setEtat(EtatVehicule.DISPONIBLE);
+    }
+
+    public int getKmProchainEntretien() {
+        return kmProchainEntretien;
     }
 }
