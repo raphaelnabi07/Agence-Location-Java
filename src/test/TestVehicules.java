@@ -30,7 +30,7 @@ public class TestVehicules {
         Voiture v3 = new Voiture(v2);
         v3.afficherInfos();
 
-        v2.setTarifJournalier(-20.0);
+        v2.setTarif(-20.0);
         v2.setKilometrage(-50);
 
         Voiture v4 = new Voiture("AB-123-CD", "Peugeot", "208", 40.0, 5, "Diesel", false);
