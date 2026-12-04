@@ -1,5 +1,4 @@
 package interfaces;
-
 import clients.Client;
 
 public interface Reservable {
