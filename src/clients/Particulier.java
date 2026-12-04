@@ -53,7 +53,6 @@ public class Particulier extends Client {
 
     @Override
     public void afficher_infos(){
-
         super.afficher_infos();
         System.out.println("Particulier assuré plus d'un an : " + estAssurePlusUnAn ) ;
 
